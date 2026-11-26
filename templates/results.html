@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Models &amp; Evaluation Results — FakeGuard AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-glass">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="brand-icon"><i class="fas fa-shield-halved"></i></span>
+                <span>FakeGuard AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#analyze">Analyze News</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/results">Models &amp; Results</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">Admin Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 5.5rem;">
+        <!-- Model Inventory -->
+        <section class="section-padding pb-4">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-eyebrow">Model Registry</div>
+                    <h1 class="section-title">Trained Models &amp; Architectures</h1>
+                    <p class="text-secondary">
+                        Live availability status inspected from the <code>models/</code> directory.
+                    </p>
+                </div>
+                <div id="modelCardsContainer" class="row g-4"></div>
+            </div>
+        </section>
+
+        <!-- Evaluation Table & Chart -->
+        <section class="section-padding pt-4">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-eyebrow">Quantitative Benchmarks</div>
+                    <h2 class="section-title">Model Evaluation &amp; Comparison</h2>
+                </div>
+
+                <div class="glass-card mb-4">
+                    <div id="evaluationEmptyNotice" class="alert alert-info d-none mb-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No saved evaluation results found in <code>reports/evaluation/results.json</code>.
+                    </div>
+                    <div class="chart-wrapper mb-4">
+                        <canvas id="modelComparisonChart"></canvas>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Accuracy</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>F1-Score</th>
+                                    <th>ROC-AUC</th>
+                                    <th>Train Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="evaluationTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Confusion Matrices -->
+                <div id="confusionMatricesContainer" class="row g-4"></div>
+            </div>
+        </section>
+
+        <!-- Dataset Info -->
+        <section class="section-padding pt-2">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-eyebrow">Corpus Overview</div>
+                    <h2 class="section-title">Dataset Information</h2>
+                </div>
+                <div id="datasetInfoContainer" class="glass-card">
+                    <div class="text-secondary">Loading dataset metadata...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology -->
+        <section class="section-padding pt-2">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-eyebrow">Research Methodology</div>
+                    <h2 class="section-title">Pipeline &amp; Experimental Design</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="glass-card h-100">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-filter text-info me-2"></i>NLP Preprocessing &amp; Anti-Leakage</h5>
+                            <ul class="text-secondary small mb-0 ps-3">
+                                <li class="mb-2">Deduplication applied before train/test splitting to prevent near-duplicate leakage across splits.</li>
+                                <li class="mb-2">Stratified 80/20 splitting preserves FAKE (0) and REAL (1) class balance.</li>
+                                <li class="mb-2">Consistent cleaning: lowercasing, URL &amp; HTML removal, non-alpha filtering, NLTK tokenization, English stopword removal, and WordNet lemmatization.</li>
+                                <li>TF-IDF and tokenizers are fit strictly on the training fold only.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card h-100">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-circle-exclamation text-warning me-2"></i>Prediction Interpretation &amp; Limitations</h5>
+                            <ul class="text-secondary small mb-0 ps-3">
+                                <li class="mb-2">Confidence scores represent the classifier's output probability over learned linguistic features — not objective truth verification.</li>
+                                <li class="mb-2">Models trained on a specific historical news domain may degrade on out-of-distribution topics or breaking events.</li>
+                                <li class="mb-2">Current scope covers English-language text only; multimodal deepfakes and live knowledge-base fact checking are planned future work.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div><strong class="text-white">FakeGuard AI</strong> — BTech Computer Science (AI) Major Project</div>
+            <div class="d-flex gap-3">
+                <a href="/" class="text-secondary text-decoration-none">Home</a>
+                <a href="/results" class="text-secondary text-decoration-none">Evaluation</a>
+                <a href="/dashboard" class="text-secondary text-decoration-none">Dashboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

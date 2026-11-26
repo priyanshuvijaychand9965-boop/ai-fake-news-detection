@@ -1,0 +1,102 @@
+{
+  "logistic_regression": {
+    "model_name": "Logistic Regression",
+    "accuracy": 0.6255385820603212,
+    "precision": 0.6222676531291039,
+    "recall": 0.6255385820603212,
+    "f1": 0.6126425393996225,
+    "f1_score": 0.6126425393996225,
+    "roc_auc": 0.6574057484135872,
+    "confusion_matrix": [
+      [
+        483,
+        645
+      ],
+      [
+        311,
+        1114
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        FAKE       0.61      0.43      0.50      1128\n        REAL       0.63      0.78      0.70      1425\n\n    accuracy                           0.63      2553\n   macro avg       0.62      0.60      0.60      2553\nweighted avg       0.62      0.63      0.61      2553\n",
+    "training_time": 1.33,
+    "model_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\models\\logistic_regression_model.pkl",
+    "confusion_matrix_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\reports\\charts\\logistic_regression_confusion_matrix.png",
+    "roc_curve_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\reports\\charts\\logistic_regression_roc_curve.png"
+  },
+  "naive_bayes": {
+    "model_name": "Multinomial Naive Bayes",
+    "accuracy": 0.6098707403055229,
+    "precision": 0.6231860083570195,
+    "recall": 0.6098707403055229,
+    "f1": 0.5619437952424001,
+    "f1_score": 0.5619437952424001,
+    "roc_auc": 0.6540083364439468,
+    "confusion_matrix": [
+      [
+        285,
+        843
+      ],
+      [
+        153,
+        1272
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        FAKE       0.65      0.25      0.36      1128\n        REAL       0.60      0.89      0.72      1425\n\n    accuracy                           0.61      2553\n   macro avg       0.63      0.57      0.54      2553\nweighted avg       0.62      0.61      0.56      2553\n",
+    "training_time": 0.0,
+    "model_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\models\\naive_bayes_model.pkl",
+    "confusion_matrix_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\reports\\charts\\multinomial_naive_bayes_confusion_matrix.png",
+    "roc_curve_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\reports\\charts\\multinomial_naive_bayes_roc_curve.png"
+  },
+  "lstm": {
+    "model_name": "LSTM",
+    "accuracy": 0.6169212690951822,
+    "precision": 0.6477197620621282,
+    "recall": 0.6877192982456141,
+    "f1": 0.6671204901293396,
+    "f1_score": 0.6671204901293396,
+    "roc_auc": 0.6457129525942517,
+    "classification_report": "              precision    recall  f1-score   support\n\n        FAKE       0.57      0.53      0.55      1128\n        REAL       0.65      0.69      0.67      1425\n\n    accuracy                           0.62      2553\n   macro avg       0.61      0.61      0.61      2553\nweighted avg       0.61      0.62      0.61      2553\n",
+    "confusion_matrix": [
+      [
+        595,
+        533
+      ],
+      [
+        445,
+        980
+      ]
+    ],
+    "history": {
+      "loss": [
+        0.6740421652793884,
+        0.585466206073761,
+        0.45028600096702576
+      ],
+      "accuracy": [
+        0.576278567314148,
+        0.6942328810691833,
+        0.7928183078765869
+      ],
+      "val_loss": [
+        0.6527928709983826,
+        0.6836050748825073,
+        0.8201611042022705
+      ],
+      "val_accuracy": [
+        0.5900195837020874,
+        0.5909980535507202,
+        0.572407066822052
+      ],
+      "lr": [
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0005000000237487257
+      ]
+    },
+    "epochs_completed": 3,
+    "model_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\models\\lstm_model.keras",
+    "tokenizer_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\models\\lstm_tokenizer.pkl",
+    "confusion_matrix_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\reports\\charts\\lstm_confusion_matrix.png",
+    "roc_curve_path": "C:\\Users\\user\\OneDrive\\Desktop\\FAKE NEWS\\reports\\charts\\lstm_roc_curve.png"
+  }
+}

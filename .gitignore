@@ -1,0 +1,46 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials.json
+
+# Temporary files, logs & OS metadata
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor configs
+.vscode/
+.idea/
+
+# Raw and processed datasets (download instructions in README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Large transformer weights exceeding GitHub's 100 MB per-file limit
+models/bert_model/

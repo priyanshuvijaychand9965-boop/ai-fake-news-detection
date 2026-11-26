@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeGuard AI — AI-Based Fake News Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-glass">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="brand-icon"><i class="fas fa-shield-halved"></i></span>
+                <span>FakeGuard AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#analyze">Analyze News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/results">Models &amp; Results</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">Admin Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-8">
+                        <div class="hero-badge">
+                            <i class="fas fa-microchip"></i>
+                            <span>BTech CSE (AI) Major Project • NLP + ML + Deep Learning</span>
+                        </div>
+                        <h1 class="hero-title">
+                            AI-Based <span class="gradient-text">Fake News Detection</span> System
+                        </h1>
+                        <p class="hero-subtitle">
+                            Analyze English-language news headlines and full articles using Natural Language Processing,
+                            TF-IDF statistical classifiers (Logistic Regression &amp; Multinomial Naive Bayes), and
+                            Deep Learning architectures (LSTM &amp; BERT).
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#analyze" class="btn btn-ai-primary">
+                                <i class="fas fa-magnifying-glass-chart"></i> Analyze News Now
+                            </a>
+                            <a href="/results" class="btn btn-ai-outline">
+                                <i class="fas fa-chart-bar"></i> View Model Benchmarks
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="glass-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="small text-uppercase fw-bold text-info">Live System Status</span>
+                                <span id="systemStatusBadge" class="small text-secondary">Checking...</span>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="indicator-box">
+                                        <div id="statTrainedModels" class="indicator-value">-</div>
+                                        <div class="indicator-label">Models Ready</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="indicator-box">
+                                        <div id="statDatasetSize" class="indicator-value">-</div>
+                                        <div class="indicator-label">Dataset Articles</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="indicator-box">
+                                        <div id="statBestAccuracy" class="indicator-value">-</div>
+                                        <div class="indicator-label">Best Accuracy</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="indicator-box">
+                                        <div id="statBestModel" class="indicator-value fs-6 text-truncate">-</div>
+                                        <div class="indicator-label">Top Model</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Detection Module -->
+        <section id="analyze" class="section-padding">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-eyebrow">Real-Time NLP Inference</div>
+                    <h2 class="section-title">Analyze a News Headline or Article</h2>
+                    <p class="text-secondary mx-auto" style="max-width: 640px;">
+                        Paste any English-language news text below. The backend applies the exact training NLP
+                        pipeline before running classification.
+                    </p>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="glass-card">
+                            <div id="noModelsAlert" class="alert alert-warning d-none mb-4">
+                                <i class="fas fa-triangle-exclamation me-2"></i>
+                                No trained models were found in <code>models/</code>. Place a dataset in <code>data/raw/</code> and run <code>python -m src.train_ml</code> first.
+                            </div>
+
+                            <form id="analyzeForm" novalidate>
+                                <div class="mb-3">
+                                    <label for="newsText" class="form-label fw-semibold">
+                                        News Headline or Full Article Text
+                                    </label>
+                                    <textarea
+                                        id="newsText"
+                                        class="form-control form-control-dark"
+                                        rows="6"
+                                        placeholder="Paste a news headline or complete article here to classify its linguistic pattern as REAL or FAKE..."
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <div class="row g-3 align-items-end">
+                                    <div class="col-md-6">
+                                        <label for="modelSelect" class="form-label fw-semibold">Select Trained AI Model</label>
+                                        <select id="modelSelect" class="form-select form-select-dark">
+                                            <option value="">Loading available models...</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+                                        <button type="button" id="clearBtn" class="btn btn-ai-outline">
+                                            <i class="fas fa-eraser"></i> Clear
+                                        </button>
+                                        <button type="submit" id="analyzeBtn" class="btn btn-ai-primary">
+                                            <span id="analyzeSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                            <i class="fas fa-bolt"></i>
+                                            <span id="analyzeBtnText">Analyze News</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div id="analysisError" class="alert alert-danger mt-4 d-none"></div>
+
+                            <!-- Prediction Results Panel -->
+                            <div id="analysisResult" class="mt-4 pt-4 border-top border-secondary border-opacity-25 d-none fade-in-up">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                                    <div>
+                                        <div class="small text-muted text-uppercase mb-1">Classification Result</div>
+                                        <div id="predictionBadge" class="prediction-badge">-</div>
+                                    </div>
+                                    <div class="text-md-end">
+                                        <div class="small text-muted text-uppercase mb-1">Model Used</div>
+                                        <div id="resultModelUsed" class="fw-bold fs-5 text-info">-</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-secondary fw-semibold">Model Output Confidence Probability</span>
+                                        <span id="confidenceValue" class="fw-bold text-white">0%</span>
+                                    </div>
+                                    <div class="confidence-track">
+                                        <div id="confidenceBar" class="confidence-fill"></div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3 mb-4">
+                                    <div class="col-6 col-md-2">
+                                        <div class="indicator-box">
+                                            <div id="indWordCount" class="indicator-value">-</div>
+                                            <div class="indicator-label">Words</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <div class="indicator-box">
+                                            <div id="indCharCount" class="indicator-value">-</div>
+                                            <div class="indicator-label">Characters</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <div class="indicator-box">
+                                            <div id="indCleanTokens" class="indicator-value">-</div>
+                                            <div class="indicator-label">NLP Tokens</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <div class="indicator-box">
+                                            <div id="indUpperRatio" class="indicator-value">-</div>
+                                            <div class="indicator-label">Uppercase</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <div class="indicator-box">
+                                            <div id="indExclamations" class="indicator-value">-</div>
+                                            <div class="indicator-label">Exclamations</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <div class="indicator-box">
+                                            <div id="indSentences" class="indicator-value">-</div>
+                                            <div class="indicator-label">Sentences</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="small text-muted mb-1">Preprocessed NLP Token Preview (Lowercased, Cleaned &amp; Lemmatized)</div>
+                                    <div id="preprocessedPreview" class="code-preview"></div>
+                                </div>
+
+                                <div class="disclaimer-box">
+                                    <i class="fas fa-circle-info me-2"></i>
+                                    <strong>Academic &amp; AI Disclaimer:</strong>
+                                    <span id="resultDisclaimer">
+                                        Confidence reflects the trained model's output probability based on linguistic patterns in the training corpus, not definitive fact verification.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="section-padding bg-opacity-25" style="background: rgba(17, 31, 56, 0.45);">
+            <div class="container">
+                <div class="section-header text-center">
+                    <div class="section-eyebrow">End-to-End Pipeline</div>
+                    <h2 class="section-title">How the AI Detection System Works</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card h-100 hover-lift">
+                            <div class="step-icon"><i class="fas fa-file-lines"></i></div>
+                            <h5 class="fw-bold">1. Text Ingestion</h5>
+                            <p class="text-secondary small mb-0">
+                                Accepts news headlines or full-length articles via the web UI or REST API with input validation.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card h-100 hover-lift">
+                            <div class="step-icon"><i class="fas fa-broom"></i></div>
+                            <h5 class="fw-bold">2. NLP Preprocessing</h5>
+                            <p class="text-secondary small mb-0">
+                                Applies lowercasing, URL/HTML stripping, NLTK tokenization, stopword removal, and WordNet lemmatization.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card h-100 hover-lift">
+                            <div class="step-icon"><i class="fas fa-brain"></i></div>
+                            <h5 class="fw-bold">3. Feature &amp; Model Inference</h5>
+                            <p class="text-secondary small mb-0">
+                                Transforms text into TF-IDF vectors or padded token sequences for Logistic Regression, Naive Bayes, LSTM, or BERT.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card h-100 hover-lift">
+                            <div class="step-icon"><i class="fas fa-square-poll-vertical"></i></div>
+                            <h5 class="fw-bold">4. Probability &amp; Indicators</h5>
+                            <p class="text-secondary small mb-0">
+                                Outputs REAL/FAKE class label, calibrated model probability score, and linguistic statistics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics & Evaluation Preview -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+                    <div>
+                        <div class="section-eyebrow">Experimental Benchmarks</div>
+                        <h2 class="section-title mb-0">Model Performance Comparison</h2>
+                    </div>
+                    <a href="/results" class="btn btn-ai-outline btn-sm">
+                        Full Evaluation Report <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+                <div class="glass-card">
+                    <div id="evaluationEmptyNotice" class="alert alert-info d-none mb-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No saved evaluation metrics yet. Train models to populate live experimental results.
+                    </div>
+                    <div class="chart-wrapper mb-4">
+                        <canvas id="modelComparisonChart"></canvas>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Accuracy</th>
+                                    <th>Precision</th>
+                                    <th>Recall</th>
+                                    <th>F1-Score</th>
+                                    <th>ROC-AUC</th>
+                                    <th>Train Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="evaluationTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-padding" style="background: rgba(17, 31, 56, 0.45);">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="section-eyebrow">Academic Scope</div>
+                        <h2 class="section-title">About This BTech Major Project</h2>
+                        <p class="text-secondary">
+                            <strong>AI-Based Fake News Detection Using Machine Learning and Deep Learning</strong>
+                            is designed for English-language news classification into <code>REAL</code> and <code>FAKE</code>
+                            categories using reproducible NLP pipelines and leakage-free stratified evaluation.
+                        </p>
+                        <p class="text-secondary mb-0">
+                            Future extensions include multilingual support (mBERT / XLM-R), explainable AI via LIME/SHAP,
+                            and external fact-checking knowledge-base integration.
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="glass-card">
+                            <h5 class="fw-bold mb-3">Technology Stack</h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="tech-pill"><i class="fab fa-python text-info"></i> Python 3</span>
+                                <span class="tech-pill"><i class="fas fa-server text-primary"></i> Flask REST API</span>
+                                <span class="tech-pill"><i class="fas fa-gears text-warning"></i> Scikit-learn</span>
+                                <span class="tech-pill"><i class="fas fa-language text-success"></i> NLTK &amp; TF-IDF</span>
+                                <span class="tech-pill"><i class="fas fa-network-wired text-danger"></i> TensorFlow LSTM</span>
+                                <span class="tech-pill"><i class="fas fa-robot text-info"></i> Hugging Face BERT</span>
+                                <span class="tech-pill"><i class="fas fa-chart-column text-primary"></i> Matplotlib / Seaborn</span>
+                                <span class="tech-pill"><i class="fab fa-bootstrap text-info"></i> Bootstrap 5 &amp; Chart.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <strong class="text-white">FakeGuard AI</strong> — BTech Computer Science (AI) Major Project
+            </div>
+            <div class="d-flex gap-3">
+                <a href="/" class="text-secondary text-decoration-none">Home</a>
+                <a href="/results" class="text-secondary text-decoration-none">Evaluation</a>
+                <a href="/dashboard" class="text-secondary text-decoration-none">Dashboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
